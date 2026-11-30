@@ -1,5 +1,12 @@
 # Jurnal de modificări — RegexLab
 
+## 2.4.0 — 2026-11-29
+
+- Nou în Bibliotecă: **IBAN internațional** (țară + 2 cifre de control + grupe de 4; butonul de verificare aplică testul mod 97) și **cod poștal România** (șase cifre; nu verifică existența codului, iar orice număr de șase cifre se potrivește, lucru spus în descriere). Nume și descrieri în 8 limbi (șase asistate de AI).
+- Teste: `tests/library.test.mjs` (cazuri pozitive și negative pentru e-mail, telefon RO, cod poștal, IBAN RO și internațional; toate tiparele compilează; nume/descrieri complete în 8 limbi; verificarea mod 97; încărcarea în tester). `window.RLLibrary` expune lista pentru teste.
+- Verificarea CNP/IBAN a textului de test (cifră de control) exista deja de la tura anterioară (`tests/validators.test.mjs`).
+- Limite: tiparele sunt euristici, nu validatori oficiali; IBAN-ul internațional se termină în cifre (câteva țări cu IBAN terminat în litere nu sunt acoperite); telefonul fix RO nu e în bibliotecă.
+
 ## 2.3.3 — 2026-11-20
 
 - fff-kit 1.8.1: când `localStorage`/`sessionStorage` aruncă sau lipsesc (cookie-uri și date de site blocate, WebView fără stocare, `<iframe sandbox>`), kitul pune în loc o stocare în memorie, iar pagina pornește în loc să se oprească; datele nu se păstrează după închiderea paginii

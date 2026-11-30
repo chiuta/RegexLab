@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version:** 2.3.3 · **Last updated:** 2026-11-22
+**Version:** 2.4.0 · **Last updated:** 2026-11-29
 
 **Status:** stable · **Offline:** complete (no network requests)
 
@@ -67,6 +67,9 @@ Download `index.html` and open it in a browser; it works without internet.
 - This verifies the *generated code*, not the engines inside RegexLab: **PCRE/Python/RE2 are still not executed in the page** (that would need WebAssembly engines; against the "no dependencies" principle) — **planned, not implemented**.
 
 ## History / Changelog
+
+### 2.4.0 — 2026-11-29
+- Library: international IBAN and Romanian postal code, with positive/negative tests (heuristics, not official validators). See CHANGELOG.md.
 
 ### 2.2.0 — 2026-10-27 (previous: 2.1.0)
 

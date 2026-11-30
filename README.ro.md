@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune:** 2.3.3 · **Ultima actualizare:** 2026-11-22
+**Versiune:** 2.4.0 · **Ultima actualizare:** 2026-11-29
 
 **Stare:** stabil · **Offline:** complet (fără cereri de rețea)
 
@@ -67,6 +67,9 @@ Descarcă `index.html` și deschide-l în browser; funcționează fără interne
 - Aceasta verifică *codul generat*, nu motoarele din RegexLab: **PCRE/Python/RE2 tot nu sunt executate în pagină** (ar cere motoare WebAssembly; contrazice principiul „fără dependențe”) — **planificat, neimplementat**.
 
 ## Istoric / Changelog
+
+### 2.4.0 — 2026-11-29
+- Bibliotecă: IBAN internațional și cod poștal RO, cu teste pozitive/negative (heuristici, nu validatori oficiali). Vezi CHANGELOG.md.
 
 ### 2.2.0 — 2026-10-27 (anterior: 2.1.0)
 

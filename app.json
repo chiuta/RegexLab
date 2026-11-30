@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "regexlab",
   "name": "RegexLab — regular-expression laboratory",
-  "version": "2.3.3",
-  "updated": "2026-11-22",
+  "version": "2.4.0",
+  "updated": "2026-11-29",
   "description": "An offline regular-expression laboratory: live tester, plain-language explanation, replace, code export, pattern library and reference. No server, no account, no telemetry. One HTML file.",
   "egress": [],
   "permissions": [
@@ -16,8 +16,8 @@
     "BroadcastChannel"
   ],
   "storageKeys": [],
-  "sizeBytes": 815487,
-  "sha256": "00809ecacfbc1026104800fa447ea6dbc408974276e7c84d01be81b354e75040",
+  "sizeBytes": 818676,
+  "sha256": "a39e1ef2720b3ddf1accbc4bef4c1d0a64e2b98282b4327d14f7af8d205ebb9f",
   "csp": {
     "present": true,
     "directives": {
