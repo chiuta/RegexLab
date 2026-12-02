@@ -125,7 +125,7 @@ fff-kit 1.1.4: touch targets and minimum text size.
 
 ## Licence
 
-MIT — see the LICENSE file.
+Apache-2.0 — see the LICENSE file.
 
 ## Audit
 

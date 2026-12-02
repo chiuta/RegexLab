@@ -96,7 +96,7 @@ fff-kit 1.1.4: objetivos táctiles y tamaño mínimo de texto.
 
 ## Licencia
 
-MIT — consulta el archivo LICENSE.
+Apache-2.0 — consulta el archivo LICENSE.
 
 ## Auditoría
 
@@ -108,4 +108,4 @@ Alexio — Alexandru-Ionuț Chiuță. Contacto: alexio@trom.tf
 
 ## Resumen
 
-RegexLab es un laboratorio de expresiones regulares en un único archivo: coincidencia en vivo con resaltado, explicación, sustitución, fragmentos de código (JavaScript, Python, PHP, Go), una biblioteca de 15 patrones y una hoja de referencia, con interfaz en 8 idiomas. La coincidencia se ejecuta en un Web Worker con un tiempo de espera de 1,5 s. El estado se guarda en localStorage; sin solicitudes de red ni telemetría. Licencia MIT.
+RegexLab es un laboratorio de expresiones regulares en un único archivo: coincidencia en vivo con resaltado, explicación, sustitución, fragmentos de código (JavaScript, Python, PHP, Go), una biblioteca de 15 patrones y una hoja de referencia, con interfaz en 8 idiomas. La coincidencia se ejecuta en un Web Worker con un tiempo de espera de 1,5 s. El estado se guarda en localStorage; sin solicitudes de red ni telemetría. Licencia Apache-2.0.
