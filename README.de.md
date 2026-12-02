@@ -108,4 +108,4 @@ Alexio — Alexandru-Ionuț Chiuță. Kontakt: alexio@trom.tf
 
 ## Zusammenfassung
 
-RegexLab ist ein Labor für reguläre Ausdrücke in einer einzigen Datei: Live-Abgleich mit Hervorhebung, Erklärung, Ersetzung, Code-Schnipsel (JavaScript, Python, PHP, Go), eine Bibliothek mit 15 Mustern und ein Referenzblatt, mit Oberfläche in 8 Sprachen. Der Abgleich läuft in einem Web Worker mit einem Timeout von 1,5 s. Der Zustand wird in localStorage gehalten; keine Netzwerkanfragen und keine Telemetrie. MIT-Lizenz.
+RegexLab ist ein Labor für reguläre Ausdrücke in einer einzigen Datei: Live-Abgleich mit Hervorhebung, Erklärung, Ersetzung, Code-Schnipsel (JavaScript, Python, PHP, Go), eine Bibliothek mit 15 Mustern und ein Referenzblatt, mit Oberfläche in 8 Sprachen. Der Abgleich läuft in einem Web Worker mit einem Timeout von 1,5 s. Der Zustand wird in localStorage gehalten; keine Netzwerkanfragen und keine Telemetrie. Apache-2.0-Lizenz.

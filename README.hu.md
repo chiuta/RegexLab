@@ -108,4 +108,4 @@ Alexio — Alexandru-Ionuț Chiuță. Kapcsolat: alexio@trom.tf
 
 ## Összefoglaló
 
-A RegexLab egy egyfájlos reguláris kifejezés-laboratórium: élő illesztés kiemeléssel, magyarázat, csere, kódrészletek (JavaScript, Python, PHP, Go), egy 15 mintát tartalmazó könyvtár és egy referencialap, 8 nyelvű felülettel. Az illesztés Web Workerben fut, 1,5 s-os időkorláttal. Az állapotot a localStorage őrzi; nincsenek hálózati kérések vagy telemetria. MIT licenc.
+A RegexLab egy egyfájlos reguláris kifejezés-laboratórium: élő illesztés kiemeléssel, magyarázat, csere, kódrészletek (JavaScript, Python, PHP, Go), egy 15 mintát tartalmazó könyvtár és egy referencialap, 8 nyelvű felülettel. Az illesztés Web Workerben fut, 1,5 s-os időkorláttal. Az állapotot a localStorage őrzi; nincsenek hálózati kérések vagy telemetria. Apache-2.0 licenc.
