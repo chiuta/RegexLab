@@ -1,5 +1,11 @@
 # Jurnal de modificări — RegexLab
 
+## Neapărut încă (claude/improve-2026-12)
+
+- Nou: butonul «copiază ca JSON» în fila Potriviri (potrivire, index, lungime, grupuri, grupuri numite; traducere în cele 8 limbi).
+- Accesibilitate: filele au semantică ARIA completă (`tablist`/`tab`/`tabpanel`, `aria-selected`, tabindex rulant) și navigare cu săgeți, Home, End; dialogul «Despre» mută focusul în el, îl ține în interior (Tab / Shift+Tab) și îl întoarce la buton la Esc; butonul Temă are `aria-pressed`; inel de focus vizibil pe butoane.
+- Teste: `tests/a11y.test.mjs` (30 de verificări, 8 limbi).
+
 ## 2.3.4 — 2026-11-30
 
 fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.

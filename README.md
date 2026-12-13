@@ -31,6 +31,7 @@ RegexLab is a tool for writing and testing JavaScript regular expressions right 
 - Evaluation runs in a Web Worker, with a 1500 ms time limit and a warning message for possible "catastrophic backtracking".
 - **Copy regex**, **Copy link** (permalink with the pattern, flags, text and replacement in the URL's `#` fragment) and **Reset** buttons.
 - Light / dark theme (**Theme**), **About** window.
+- **Copy as JSON** (Matches tab): matches with index, length, groups and named groups. Tabs are keyboard-navigable (arrow keys, Home/End) with full ARIA tab semantics; the About window traps focus and restores it on Esc.
 
 ## User guide
 
