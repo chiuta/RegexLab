@@ -16,7 +16,7 @@ const dir = (n) => csp.split(';').map((s) => s.trim()).find((s) => s.startsWith(
 t('script-src fără blob:', !/blob:/.test(dir('script-src')), dir('script-src').slice(0, 60));
 t('worker-src păstrează blob: (Worker-ul de potrivire)', /blob:/.test(dir('worker-src')), dir('worker-src'));
 const hashes = [...csp.matchAll(/'sha256-([^']+)'/g)].map((m) => m[1]);
-const inline = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].filter((m) => !/type\s*=\s*["']?(application\/json|text\/plain)/.test(m[1]) && !/\bsrc=/.test(m[1])).map((m) => crypto.createHash('sha256').update(m[2], 'utf8').digest('base64'));
+const inline = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].filter((m) => !/type\s*=\s*["']?(application\/(ld\+)?json|text\/plain)/.test(m[1]) && !/\bsrc=/.test(m[1])).map((m) => crypto.createHash('sha256').update(m[2], 'utf8').digest('base64'));
 t('hash-urile CSP acoperă exact scripturile inline', inline.length === hashes.length && inline.every((h) => hashes.includes(h)));
 const b = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox']});
 const ctx = await b.newContext({viewport: {width: 1000, height: 800}});
