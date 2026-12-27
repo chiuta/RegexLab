@@ -8075,7 +8075,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 /* Accesibilitate: inel de focus vizibil pentru navigare la tastatură. */
 :focus-visible{outline:2px solid #4a90d9;outline-offset:2px;border-radius:2px}
 </style>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; script-src 'self' 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-eBEF6Xo6xM/aESnhnIxrAM9i2TIx4bIdAdy1AhU3yJA=' 'sha256-gTW+dilsD1ENCzlkWe52p20uLmDeeTH7shTBU0c/C7s=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-HfwNlxD7myKv0LsCsW5X/XjXkEzRJpSu8z+YgJAJuiQ=' 'sha256-UtvQ2M30V/AAUlk5MY576O/895W6+3EUnp4O1RR4CFo=' 'sha256-ZNsvdGRObLcnVIGzWJI4LGBdBnx0uiHcD/yt+URNyD0=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; script-src 'self' 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-eBEF6Xo6xM/aESnhnIxrAM9i2TIx4bIdAdy1AhU3yJA=' 'sha256-gTW+dilsD1ENCzlkWe52p20uLmDeeTH7shTBU0c/C7s=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-4uubHCJARALh87b3m5h7Dls6gm7fye7xPWgpBedKj9Y=' 'sha256-UtvQ2M30V/AAUlk5MY576O/895W6+3EUnp4O1RR4CFo=' 'sha256-ZNsvdGRObLcnVIGzWJI4LGBdBnx0uiHcD/yt+URNyD0=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="application-version" content="2.4.1">
 <meta name="last-updated" content="2026-12-27">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10882,8 +10882,32 @@ function persist(){
   store.set('regexlab-flags',[...activeFlags].join(''));
   store.set('regexlab-subject',subjectEl.value);
   store.set('regexlab-replace',replaceStrEl.value);
-  store.set('regexlab-lang',LANG);
+  store.set('regexlab-lang',userLang||LANG); // limba dintr-un link nu devine preferința ta
   store.set('regexlab-tests',testsEl.value);
+}
+let userLang='';
+const WORK=['pattern','flags','subject','replace'];
+const LINKBAR={en:['You opened a shared link.','Back to my work','Close'],ro:['Ai deschis un link partajat.','Revino la lucrul tău','Închide'],fr:['Vous avez ouvert un lien partagé.','Revenir à mon travail','Fermer'],de:['Du hast einen geteilten Link geöffnet.','Zurück zu meiner Arbeit','Schließen'],es:['Has abierto un enlace compartido.','Volver a mi trabajo','Cerrar'],it:['Hai aperto un link condiviso.','Torna al mio lavoro','Chiudi'],hu:['Megosztott hivatkozást nyitottál meg.','Vissza a saját munkámhoz','Bezárás'],pt:['Abriu uma ligação partilhada.','Voltar ao meu trabalho','Fechar']};
+function backupWork(){
+  if(store.get('regexlab-backup-show'))return; // nu suprascrie o copie încă nerecuperată
+  if(WORK.every(k=>store.get('regexlab-'+k)===null))return;
+  WORK.forEach(k=>{const v=store.get('regexlab-'+k);store.set('regexlab-backup-'+k,v===null?'':v);});
+  store.set('regexlab-backup-show','1');
+}
+function linkBar(){
+  if(!store.get('regexlab-backup-show'))return;
+  const t=LINKBAR[LANG]||LINKBAR.en,d=document.createElement('div');d.id='linkBar';d.setAttribute('role','status');
+  d.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:8px';
+  const sp=document.createElement('span');sp.textContent=t[0];d.appendChild(sp);
+  const done=()=>{store.set('regexlab-backup-show','');d.remove();};
+  [[t[1],()=>{
+    patternEl.value=store.get('regexlab-backup-pattern')||'';
+    activeFlags=new Set((store.get('regexlab-backup-flags')||'').split('').filter(x=>FLAGS.includes(x)));
+    subjectEl.value=store.get('regexlab-backup-subject')||SAMPLE[LANG];
+    replaceStrEl.value=store.get('regexlab-backup-replace')||'';
+    done();buildFlags();persist();runMatch();
+  }],[t[2],done]].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='abtn';b.textContent=a[0];b.onclick=a[1];d.appendChild(b);});
+  $('main').before(d);
 }
 function buildPermalink(){
   const p=encodeURIComponent(patternEl.value),f=[...activeFlags].join(''),
@@ -10908,7 +10932,7 @@ function restoreFromHash(){
 patternEl.addEventListener('input',()=>{persist();runMatch();});
 subjectEl.addEventListener('input',()=>{persist();runMatch();});
 $('langSel').addEventListener('change',e=>{
-  const prev=LANG;LANG=e.target.value;persist();
+  const prev=LANG;LANG=e.target.value;userLang=LANG;persist();
   if(subjectEl.value===SAMPLE[prev])subjectEl.value=SAMPLE[LANG];
   applyLang();
 });
@@ -10938,6 +10962,7 @@ dbgInit();
   const saved=store.get('regexlab-lang');
   const nav=(navigator.language||'en').slice(0,2);
   if(saved&&hasLang(saved))LANG=saved;else if(hasLang(nav))LANG=nav;else LANG='en';
+  userLang=LANG;
   // theme
   const theme=store.get('regexlab-theme')||'dark';applyTheme(theme);
   // restore state: hash first (shared link), else saved, else defaults
@@ -10947,10 +10972,14 @@ dbgInit();
     const sf=store.get('regexlab-flags');if(sf!==null)activeFlags=new Set(sf.split('').filter(x=>FLAGS.includes(x)));
     const ss=store.get('regexlab-subject');if(ss!==null)subjectEl.value=ss;else subjectEl.value=SAMPLE[LANG];
     const sr=store.get('regexlab-replace');if(sr!==null)replaceStrEl.value=sr;
-    const st=store.get('regexlab-tests');if(st!==null)testsEl.value=st;
+  }else{
+    backupWork();
+    if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);
   }
+  const st=store.get('regexlab-tests');if(st!==null)testsEl.value=st; // testele nu sunt în link
   if(!subjectEl.value)subjectEl.value=SAMPLE[LANG];
   applyLang();
+  linkBar();
 })();
 </script>
 <div id="tf-donate" role="complementary" aria-label="Buy Me a Coffee"><style>
